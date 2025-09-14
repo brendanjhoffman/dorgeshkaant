@@ -71,21 +71,21 @@
   [
     {
       "id": 10,
-      "title": "???",
-      "items": ["???"],
-      "description": "???"
+      "title": "GNOME RESTAURANT",
+      "items": ["Gnome Dish"],
+      "description": "Acquire something from the Gnome Restaurant menu in real life (make it or buy it)"
     },
     {
       "id": 11,
-      "title": "???",
-      "items": ["???"],
-      "description": "???"
+      "title": "SPEEDY GAUNTLET",
+      "items": ["Regular Gauntlet in 5 minutes"],
+      "description": "Sub 5 minute regular gauntlet KC"
     },
     {
       "id": 12,
-      "title": "???",
-      "items": ["???"],
-      "description": "???"
+      "title": "MOLE SLIPPERS",
+      "items": ["Mole Slippers"],
+      "description": "Go to the shoe store and get mole slippers"
     }
   ],
   [
