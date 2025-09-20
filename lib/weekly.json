@@ -90,22 +90,22 @@
   ],
   [
     {
-      "id": 10,
-      "title": "???",
-      "items": ["???"],
-      "description": "???"
+      "id": 13,
+      "title": "Blue Steel",
+      "items": ["Selfie"],
+      "description": "Show off your Blue Steel by taking a selfie in the style of Zoolander"
     },
     {
-      "id": 11,
-      "title": "???",
-      "items": ["???"],
-      "description": "???"
+      "id": 14,
+      "title": "Speedy... but also Cheap Titans",
+      "items": ["Budget Royal Titans Kill"],
+      "description": "Kill the Royal Titans as quickly as you can with the cheapest gear you can possibly manage!"
     },
     {
-      "id": 12,
-      "title": "???",
-      "items": ["???"],
-      "description": "???"
+      "id": 15,
+      "title": "Antler Guard",
+      "items": ["Antler Guard"],
+      "description": "Stalk the stalkers and collect their shield!"
     }
   ]
 ]
