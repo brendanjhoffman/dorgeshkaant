@@ -12,7 +12,11 @@ import {
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback } from "react";
+
+// The 2025 event keeps its progress in the browser, with export and import.
+const OLD_PAGES = ["/2025", "/main", "/weekly", "/misc", "/hard"];
 
 interface BoardState {
   selectedTaskId: number | null;
@@ -25,6 +29,7 @@ interface ExportData {
 }
 
 export function AppSidebar() {
+  const onOldPage = OLD_PAGES.includes(usePathname());
   const exportBoardState = useCallback(() => {
     try {
       // Get all board states from localStorage
@@ -122,7 +127,7 @@ export function AppSidebar() {
     <Sidebar className="bg-black border-yellow-300 border-r-4 text-center text-yellow-300 sm:text-yellow-300">
       <SidebarHeader className=" bg-black">
         <Link href="/" className="flex flex-col justify-center items-center">
-          <h1 className="text-xl font-bold">goblins of the mind altar</h1>
+          <h1 className="text-xl font-bold">Dorgeshkaant Bingo</h1>
           <Image
             src="/images/dyzrune.png"
             alt="Dorgeshkaant"
@@ -135,6 +140,17 @@ export function AppSidebar() {
         <SidebarGroup className="bg-black">
           <SidebarMenu className="border-yellow-300 border-b-2 border-t-2 mx-4 py-4 w-auto text-xl">
             <SidebarMenuItem>
+              <Link href="/boards">My Boards</Link>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+        <SidebarGroup className="bg-black">
+          <h2 className="mb-2 text-yellow-300/70">2025 event</h2>
+          <SidebarMenu className="mx-4 w-auto text-lg">
+            <SidebarMenuItem>
+              <Link href="/2025">Teams</Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <Link href="/main">Main Board</Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -146,6 +162,7 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
+      {onOldPage && (
       <SidebarFooter className="bg-black p-4 space-y-3">
         <div className="text-sm text-yellow-300 mb-3">
           wom code: BIG HOT DORGINGO
@@ -178,6 +195,7 @@ export function AppSidebar() {
           </Button>
         </Link> */}
       </SidebarFooter>
+      )}
     </Sidebar>
   );
 }

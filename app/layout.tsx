@@ -10,8 +10,8 @@ const runeScapeBold = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Dorgeshkaant | Goblins of the Mind Altar",
-  description: "Goblins of the Mind Altar",
+  title: "Dorgeshkaant Bingo",
+  description: "Old School RuneScape bingo boards for any clan. Players join by link, no account needed.",
 };
 
 export default function RootLayout({
