@@ -43,6 +43,26 @@ create policy "Host and players read" on public.jumps for select to authenticate
 create policy "Host deletes" on public.jumps for delete to authenticated
   using (private.is_host(board_id));
 
+-- A tile is either a task or the start of a chute or ladder, never both.
+-- add_jump checks the other way round.
+create function private.keep_jump_tiles_empty() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if exists (
+    select 1 from public.jumps
+    where board_id = new.board_id and from_position = new.position
+  ) then
+    raise exception 'This tile moves teams, so it can''t have a task.' using errcode = 'P0001';
+  end if;
+  return new;
+end
+$$;
+create trigger keep_jump_tiles_empty
+  before update of title, description on public.tiles
+  for each row when (new.title <> '' or new.description <> '')
+  execute function private.keep_jump_tiles_empty();
+
 -- Actions -------------------------------------------------------------------
 
 create function private.new_board(
@@ -147,6 +167,18 @@ begin
         or to_position in (from_tile - 1, to_tile - 1))
   ) then
     raise exception 'One of those tiles already has a chute or ladder.' using errcode = 'P0001';
+  end if;
+
+  -- Locks the tile so a task can't be saved on it at the same moment.
+  perform 1 from public.tiles
+  where board_id = board and position = from_tile - 1 for update;
+  if exists (
+    select 1 from public.tiles
+    where board_id = board and position = from_tile - 1
+      and (title <> '' or description <> '')
+  ) then
+    raise exception 'Tile % has a task. Clear it first, or start from another tile.', from_tile
+      using errcode = 'P0001';
   end if;
 
   insert into public.jumps (board_id, from_position, to_position)

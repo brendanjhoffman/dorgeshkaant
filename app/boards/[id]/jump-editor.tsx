@@ -22,7 +22,7 @@ export function JumpEditor({
       <h2 className="text-xl text-yellow-300">Chutes and ladders</h2>
       <p>
         Going to a higher tile makes a ladder. Going to a lower one makes a
-        chute.
+        chute. The tile it starts on says where to go instead of having a task.
       </p>
       <ActionForm
         // Clears the fields once one is added.

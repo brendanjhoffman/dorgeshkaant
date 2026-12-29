@@ -165,6 +165,33 @@ test("a chute or ladder needs two free tiles on the path", async () => {
   expect((await load(id)).jumps).toHaveLength(1);
 });
 
+test("a tile is either a task or a move, never both", async () => {
+  const id = await newPath();
+  const write = (tile: number, title: string, description = "") =>
+    host
+      .from("tiles")
+      .update({ title, description })
+      .eq("board_id", id)
+      .eq("position", tile - 1);
+
+  await write(5, "Fire cape");
+  await write(6, "", "Details only");
+  for (const tile of [5, 6]) {
+    expect((await add(id, tile, 20)).error?.message).toMatch(/has a task/);
+  }
+  // The tile it leads to keeps its task.
+  expect((await add(id, 3, 5)).error).toBeNull();
+  expect((await write(3, "Zulrah")).error?.message).toMatch(/moves teams/);
+  expect((await write(3, "", "Zulrah")).error?.message).toMatch(/moves teams/);
+  expect((await write(5, "Infernal cape")).error).toBeNull();
+
+  // Either one can change once the other is gone.
+  await write(6, "");
+  expect((await add(id, 6, 20)).error).toBeNull();
+  await host.from("jumps").delete().eq("board_id", id);
+  expect((await write(3, "Zulrah")).error).toBeNull();
+});
+
 test("six chutes in a row are refused, whatever the order", async () => {
   const id = await newPath();
   for (const [from, to] of [[20, 2], [21, 3], [22, 4], [24, 5], [25, 6]]) {
