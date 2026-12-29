@@ -269,6 +269,7 @@ export default async function BoardPage({
 
 async function siteUrl() {
   const list = await headers();
-  const host = list.get("x-forwarded-host") ?? list.get("host");
-  return `${list.get("x-forwarded-proto") ?? "http"}://${host}`;
+  const host = list.get("x-forwarded-host") ?? list.get("host") ?? "";
+  const local = /^(localhost|127\.0\.0\.1)(:|$)/.test(host);
+  return `${local ? "http" : "https"}://${host}`;
 }

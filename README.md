@@ -2,7 +2,7 @@
 
 Old School RuneScape bingo boards for any clan. A host signs in with Discord, sets up a board and shares one link. Players join with their RuneScape name and no account.
 
-Built with Next.js and Supabase. The design is in `docs/superpowers/specs`.
+Built with Next.js and Supabase, and hosted on Cloudflare Workers. The design is in `docs/superpowers/specs`.
 
 ## Run it locally
 
@@ -28,8 +28,21 @@ Discord sign-in needs `SUPABASE_AUTH_DISCORD_CLIENT_ID` and `SUPABASE_AUTH_DISCO
    - turn on anonymous sign-ins and manual linking
    - turn off email sign-in, which the site doesn't use
    - set the site URL to `https://dorgeshkaant.com` and allow the redirect `https://dorgeshkaant.com/auth/callback**`
-4. Set the two values from `.env.example` where the site is hosted, then redeploy.
+4. Set the two values from `.env.example` where the site is built (see below), then redeploy.
 
 Until step 4 the site runs, but board pages say they aren't open yet.
+
+## Host it on Cloudflare
+
+In the Cloudflare dashboard, create a Worker from this repository with:
+
+- name: `dorgeshkaant`, matching `wrangler.jsonc`
+- build command: `pnpm build:cf`
+- deploy command: `pnpm deploy:cf`
+- build variables: the two values from `.env.example`
+
+Every push to `main` then deploys. `pnpm preview:cf` runs the Cloudflare build on your own machine.
+
+## Before going public
 
 Before sharing it widely, turn on CAPTCHA for sign-ins. The join form will need the matching widget.
