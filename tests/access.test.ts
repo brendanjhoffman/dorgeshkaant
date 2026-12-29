@@ -1,35 +1,6 @@
 // Checks who can do what, against the local Supabase (`npx supabase start`).
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { beforeAll, expect, test } from "vitest";
-import type { Database } from "../lib/supabase/types";
-
-const url = process.env.TEST_SUPABASE_URL ?? "http://127.0.0.1:54321";
-// The fixed key every local Supabase uses; not a secret.
-const key =
-  process.env.TEST_SUPABASE_KEY ??
-  "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH";
-
-type Client = SupabaseClient<Database>;
-const visitor = (): Client =>
-  createClient(url, key, { auth: { persistSession: false } });
-
-// Hosts use Discord on the site. Email stands in for it here.
-async function newHost() {
-  const client = visitor();
-  const { error } = await client.auth.signUp({
-    email: `${crypto.randomUUID()}@example.com`,
-    password: crypto.randomUUID(),
-  });
-  if (error) throw error;
-  return client;
-}
-
-async function newPlayer() {
-  const client = visitor();
-  const { error } = await client.auth.signInAnonymously();
-  if (error) throw error;
-  return client;
-}
+import { newHost, newPlayer, visitor, type Client } from "./clients";
 
 async function newBoard(host: Client) {
   const { data: id, error } = await host.rpc("create_board", {

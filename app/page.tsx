@@ -11,7 +11,8 @@ export default function HomePage() {
         Bingo for your clan
       </h1>
       <p className="mt-4 text-lg text-white">
-        Make an Old School RuneScape bingo board, set up teams and send your
+        Make a bingo or chutes-and-ladders board for Old School RuneScape, set up
+        teams and send your
         clan one link. They join with their RuneScape name, no account needed.
       </p>
       <Button asChild size="lg" className={`${goldButton} mt-6 text-lg`}>

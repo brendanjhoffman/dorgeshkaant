@@ -3,18 +3,36 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "public": {
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
           Tables: {
             "boards": {
                   Row: {
-                    "created_at": string,"host_id": string,"id": string,"name": string,"size": number,"teams_locked": boolean
+                    "created_at": string,"height": number | null,"host_id": string,"id": string,"kind": string,"name": string,"size": number | null,"teams_locked": boolean,"width": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"host_id": string,"id"?: string,"name": string,"size": number,"teams_locked"?: boolean
+                    "created_at"?: string,"height"?: number | null,"host_id": string,"id"?: string,"kind": string,"name": string,"size"?: never,"teams_locked"?: boolean,"width"?: number | null
                   }
                   Update: {
-                    "created_at"?: string,"host_id"?: string,"id"?: string,"name"?: string,"size"?: number,"teams_locked"?: boolean
+                    "created_at"?: string,"height"?: number | null,"host_id"?: string,"id"?: string,"kind"?: string,"name"?: string,"size"?: never,"teams_locked"?: boolean,"width"?: number | null
                   }
                   Relationships: [
                     
@@ -37,6 +55,38 @@ export type Database = {
 isOneToOne: true
       referencedRelation: "boards"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"jumps": {
+                  Row: {
+                    "board_id": string,"from_position": number,"id": string,"to_position": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "board_id": string,"from_position": number,"id"?: string,"to_position": number
+                  }
+                  Update: {
+                    "board_id"?: string,"from_position"?: number,"id"?: string,"to_position"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "jumps_board_id_fkey"
+      columns: ["board_id"]
+isOneToOne: false
+      referencedRelation: "boards"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "jumps_board_id_from_position_fkey"
+      columns: ["board_id","from_position"]
+isOneToOne: true
+      referencedRelation: "tiles"
+      referencedColumns: ["board_id","position"]
+    },{
+      foreignKeyName: "jumps_board_id_to_position_fkey"
+      columns: ["board_id","to_position"]
+isOneToOne: true
+      referencedRelation: "tiles"
+      referencedColumns: ["board_id","position"]
     }
                   ]
                 },"players": {
@@ -111,8 +161,17 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "create_board":
+            "add_jump":
+{ Args: { "board": string,"from_tile": number,"to_tile": number }; Returns: undefined
+                           },
+"create_bingo_board":
+{ Args: { "board_height": number,"board_name": string,"board_width": number,"team_names": (string)[] }; Returns: string
+                           },
+"create_board":
 { Args: { "board_name": string,"board_size": number,"team_names": (string)[] }; Returns: string
+                           },
+"create_chutes_board":
+{ Args: { "board_length": number,"board_name": string,"team_names": (string)[] }; Returns: string
                            },
 "get_invite":
 { Args: { "invite_code": string }; Returns: Json
@@ -242,7 +301,11 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "public": {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
           Enums: {
             
           }

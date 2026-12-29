@@ -37,14 +37,24 @@ export async function createBoard(
   form: FormData
 ): Promise<ActionState> {
   const supabase = await createClient();
-  const { data: id, error } = await supabase.rpc("create_board", {
+  const shared = {
     board_name: text(form, "name"),
-    board_size: Number(text(form, "size")),
     team_names: text(form, "teams")
       .split("\n")
       .map((name) => name.trim())
       .filter(Boolean),
-  });
+  };
+  const { data: id, error } =
+    text(form, "kind") === "chutes"
+      ? await supabase.rpc("create_chutes_board", {
+          ...shared,
+          board_length: Number(text(form, "length")),
+        })
+      : await supabase.rpc("create_bingo_board", {
+          ...shared,
+          board_width: Number(text(form, "width")),
+          board_height: Number(text(form, "height")),
+        });
   if (error) {
     return result("", error, {
       ...teamNames,
@@ -149,4 +159,20 @@ export async function saveTile(
   return result(id, error, {
     "23514": "Titles can be up to 60 characters, and descriptions up to 500.",
   });
+}
+
+export async function addJump(id: string, _: ActionState, form: FormData) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("add_jump", {
+    board: id,
+    from_tile: Number(text(form, "from")),
+    to_tile: Number(text(form, "to")),
+  });
+  return result(id, error);
+}
+
+export async function removeJump(id: string, jumpId: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.from("jumps").delete().eq("id", jumpId);
+  return result(id, error);
 }

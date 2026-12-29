@@ -20,6 +20,7 @@ import {
   switchTeam,
 } from "../actions";
 import { InviteLink } from "./invite-link";
+import { JumpEditor } from "./jump-editor";
 import { TileGrid } from "./tile-grid";
 
 export const metadata: Metadata = { title: "Board | Dorgeshkaant" };
@@ -38,10 +39,11 @@ export default async function BoardPage({
     ? await supabase
         .from("boards")
         .select(
-          "*, tiles(position, title, description), teams(id, name, created_at), players(id, rsn, team_id, user_id), invites(code)"
+          "*, tiles(position, title, description), jumps(id, from_position, to_position), teams(id, name, created_at), players(id, rsn, team_id, user_id), invites(code)"
         )
         .eq("id", id)
         .order("position", { referencedTable: "tiles" })
+        .order("from_position", { referencedTable: "jumps" })
         .order("created_at", { referencedTable: "teams" })
         .order("name", { referencedTable: "teams" })
         .order("joined_at", { referencedTable: "players" })
@@ -71,7 +73,7 @@ export default async function BoardPage({
 
   const isHost = board.host_id === visitor.id;
   const me = board.players.find((player) => player.user_id === visitor.id);
-  const { teams, players, tiles, invites } = board;
+  const { teams, players, tiles, jumps, invites } = board;
 
   return (
     <Page title={board.name} className="max-w-5xl">
@@ -92,10 +94,14 @@ export default async function BoardPage({
 
       <TileGrid
         boardId={id}
-        size={board.size}
+        width={board.width}
         tiles={tiles}
+        jumps={jumps}
         editable={isHost}
       />
+      {isHost && board.kind === "chutes" && (
+        <JumpEditor boardId={id} length={tiles.length} jumps={jumps} />
+      )}
 
       <section className="mt-10">
         <h2 className="text-xl text-yellow-300">Teams</h2>
@@ -262,6 +268,21 @@ export default async function BoardPage({
             </button>
           </ActionForm>
         </section>
+      )}
+
+      {/* Jagex requires this wording wherever its icons are shown. */}
+      {board.kind === "chutes" && (
+        <p className="mt-10 text-sm text-zinc-400">
+          Created using intellectual property belonging to Jagex Limited under
+          the terms of Jagex&apos;s{" "}
+          <a
+            href="https://legal.jagex.com/docs/policies/fan-content-policy"
+            className="underline hover:text-white"
+          >
+            Fan Content Policy
+          </a>
+          . This content is not endorsed by or affiliated with Jagex.
+        </p>
       )}
     </Page>
   );
