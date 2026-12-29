@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ActionForm } from "@/components/action-form";
-import { field, goldButton, NotConnected, Page } from "@/components/page";
+import { goldButton, NotConnected, Page } from "@/components/page";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { supabaseReady } from "@/lib/supabase/config";
 import { createClient, getVisitor } from "@/lib/supabase/server";
-import { cn } from "@/lib/utils";
-import { createBoard } from "./actions";
+import { CreateBoardForm } from "./create-board-form";
 
 export const metadata: Metadata = { title: "My boards | Dorgeshkaant" };
 
@@ -55,39 +52,7 @@ export default async function BoardsPage() {
           <Link href="/login">Sign in to host</Link>
         </Button>
       ) : (
-        <ActionForm action={createBoard} className="space-y-4 text-white">
-          <label className="block space-y-1">
-            <span>Name</span>
-            <Input name="name" required maxLength={60} className={field} />
-          </label>
-          <label className="block space-y-1">
-            <span>Size</span>
-            <select
-              name="size"
-              defaultValue="5"
-              className={cn(field, "block h-9 rounded-md border px-3")}
-            >
-              {[3, 4, 5, 6, 7].map((size) => (
-                <option key={size} value={size}>
-                  {size} x {size}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block space-y-1">
-            <span>Teams, one per line</span>
-            <textarea
-              name="teams"
-              required
-              rows={4}
-              defaultValue={"Team 1\nTeam 2"}
-              className={cn(field, "block w-full rounded-md border px-3 py-2")}
-            />
-          </label>
-          <Button type="submit" className={goldButton}>
-            Make board
-          </Button>
-        </ActionForm>
+        <CreateBoardForm />
       )}
 
       {!visitor.isAnonymous && (

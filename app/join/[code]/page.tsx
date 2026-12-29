@@ -6,7 +6,7 @@ import { createClient, getVisitor } from "@/lib/supabase/server";
 import { JoinForm, type Invite } from "./join-form";
 
 export const metadata: Metadata = {
-  title: "Join a bingo board | Dorgeshkaant",
+  title: "Join a board | Dorgeshkaant",
   // The address is the invite, so keep it out of search and other sites' logs.
   robots: { index: false },
   referrer: "no-referrer",
