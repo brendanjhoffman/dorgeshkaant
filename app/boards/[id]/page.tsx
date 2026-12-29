@@ -269,6 +269,21 @@ export default async function BoardPage({
           </ActionForm>
         </section>
       )}
+
+      {/* Jagex requires this wording wherever its icons are shown. */}
+      {board.kind === "chutes" && (
+        <p className="mt-10 text-sm text-zinc-400">
+          Created using intellectual property belonging to Jagex Limited under
+          the terms of Jagex&apos;s{" "}
+          <a
+            href="https://legal.jagex.com/docs/policies/fan-content-policy"
+            className="underline hover:text-white"
+          >
+            Fan Content Policy
+          </a>
+          . This content is not endorsed by or affiliated with Jagex.
+        </p>
+      )}
     </Page>
   );
 }

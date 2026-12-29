@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { addJump, removeJump } from "../actions";
+import { JumpIcon } from "./jump-icon";
 import type { Jump } from "./tile-grid";
 
 /** Where the host adds and removes chutes and ladders. */
@@ -57,10 +58,14 @@ export function JumpEditor({
       </ActionForm>
       <ul className="space-y-1">
         {jumps.map(({ id, from_position, to_position }) => {
-          const name = `${to_position > from_position ? "Ladder" : "Chute"} from ${from_position + 1} to ${to_position + 1}`;
+          const ladder = to_position > from_position;
+          const name = `${ladder ? "Ladder" : "Chute"} from ${from_position + 1} to ${to_position + 1}`;
           return (
             <li key={id} className="flex justify-between gap-2">
-              {name}
+              <span className="flex items-center gap-2">
+                <JumpIcon ladder={ladder} />
+                {name}
+              </span>
               <ActionForm action={removeJump.bind(null, boardId, id)}>
                 <button
                   aria-label={`Remove ${name.toLowerCase()}`}

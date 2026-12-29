@@ -46,3 +46,9 @@ Every push to `main` then deploys. `pnpm preview:cf` runs the Cloudflare build o
 ## Before going public
 
 Before sharing it widely, turn on CAPTCHA for sign-ins. The join form will need the matching widget.
+
+## Game icons
+
+The icons in `public/images/map` are Old School RuneScape's world map icons, 15x15 and unedited: [Agility shortcut](https://oldschool.runescape.wiki/w/File:Agility_shortcut_icon.png) for ladders and [dungeon](https://oldschool.runescape.wiki/w/File:Dungeon_icon.png) for chutes. They come from the OSRS Wiki by way of the npm package `@dava96/osrs-icons` 1.0.35 (CC BY-NC-SA 3.0).
+
+Created using intellectual property belonging to Jagex Limited under the terms of Jagex's [Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy). This content is not endorsed by or affiliated with Jagex.

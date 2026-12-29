@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { pathColumns, placeOnPath } from "@/lib/path";
 import { cn } from "@/lib/utils";
 import { saveTile } from "../actions";
+import { JumpIcon } from "./jump-icon";
 import { JumpLines } from "./jump-lines";
 
 type Tile = { position: number; title: string; description: string };
@@ -41,11 +42,16 @@ export function TileGrid({
   const tile = tiles.find(({ position }) => position === open);
   const isPath = width === null;
   const columns = width ?? pathColumns(tiles.length);
+  const openJump = open === null ? null : jumpFrom(open);
 
   function jumpFrom(position: number) {
     const to = jumps.find((j) => j.from_position === position)?.to_position;
     if (to === undefined) return null;
-    return `${to > position ? "Ladder up" : "Chute down"} to ${to + 1}`;
+    const ladder = to > position;
+    return {
+      ladder,
+      text: `${ladder ? "Ladder up" : "Chute down"} to ${to + 1}`,
+    };
   }
 
   async function save(state: ActionState, form: FormData) {
@@ -97,10 +103,21 @@ export function TileGrid({
                   )}
                 >
                   {isPath && (
-                    <span className="w-full shrink-0 text-left text-xs leading-none text-zinc-300">
+                    <span className="flex w-full shrink-0 justify-between text-left text-xs leading-none text-zinc-300">
                       {position + 1}
                       {mark && ` ${mark}`}
-                      {jump && <span className="sr-only"> {jump}</span>}
+                      {jump && (
+                        <>
+                          <span className="sr-only"> {jump.text}</span>
+                          {/* Twice the size where tiles are big enough, without pushing the title down. */}
+                          <JumpIcon
+                            ladder={jump.ladder}
+                            className={cn(
+                              columns <= 8 && "lg:-mb-[18px] lg:size-[30px]"
+                            )}
+                          />
+                        </>
+                      )}
                     </span>
                   )}
                   <span className="my-auto line-clamp-3 min-w-0 max-w-full break-words">
@@ -137,8 +154,11 @@ export function TileGrid({
                   ? "Edit what this tile asks for."
                   : tile.description || "The host hasn't added details yet."}
               </DialogDescription>
-              {jumpFrom(tile.position) && (
-                <p className="text-zinc-300">{jumpFrom(tile.position)}</p>
+              {openJump && (
+                <p className="flex items-center gap-2 text-zinc-300">
+                  <JumpIcon ladder={openJump.ladder} />
+                  {openJump.text}
+                </p>
               )}
             </DialogHeader>
             {editable && (
