@@ -16,7 +16,8 @@ import { usePathname } from "next/navigation";
 import { useCallback } from "react";
 
 // The 2025 event keeps its progress in the browser, with export and import.
-const OLD_PAGES = ["/2025", "/main", "/weekly", "/misc", "/hard"];
+// Its pages link to each other here, and nothing else on the site links to them.
+const OLD_EVENT = "/2025";
 
 interface BoardState {
   selectedTaskId: number | null;
@@ -29,7 +30,9 @@ interface ExportData {
 }
 
 export function AppSidebar() {
-  const onOldPage = OLD_PAGES.includes(usePathname());
+  const pathname = usePathname();
+  const onOldPage =
+    pathname === OLD_EVENT || pathname.startsWith(`${OLD_EVENT}/`);
   const exportBoardState = useCallback(() => {
     try {
       // Get all board states from localStorage
@@ -144,23 +147,25 @@ export function AppSidebar() {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarGroup className="bg-black">
-          <h2 className="mb-2 text-yellow-300/70">2025 event</h2>
-          <SidebarMenu className="mx-4 w-auto text-lg">
-            <SidebarMenuItem>
-              <Link href="/2025">Teams</Link>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <Link href="/main">Main Board</Link>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <Link href="/weekly">Weekly Board</Link>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <Link href="/misc">Misc Boards</Link>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
+        {onOldPage && (
+          <SidebarGroup className="bg-black">
+            <h2 className="mb-2 text-yellow-300/70">2025 event</h2>
+            <SidebarMenu className="mx-4 w-auto text-lg">
+              <SidebarMenuItem>
+                <Link href="/2025">Teams</Link>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Link href="/2025/main">Main Board</Link>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Link href="/2025/weekly">Weekly Board</Link>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <Link href="/2025/misc">Misc Boards</Link>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        )}
       </SidebarContent>
       {onOldPage && (
       <SidebarFooter className="bg-black p-4 space-y-3">
